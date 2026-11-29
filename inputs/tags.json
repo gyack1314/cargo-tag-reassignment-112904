@@ -1,0 +1,90 @@
+{
+  "devices": {
+    "t1": {
+      "batteryWrites": 1,
+      "areas": [
+        "route",
+        "check"
+      ]
+    },
+    "t2": {
+      "batteryWrites": 3,
+      "areas": [
+        "route",
+        "check"
+      ]
+    }
+  },
+  "readers": {
+    "old": [
+      "short"
+    ],
+    "new": [
+      "short",
+      "full"
+    ]
+  },
+  "routes": {
+    "a": {
+      "code": "3",
+      "format": "short"
+    },
+    "b": {
+      "code": "F38",
+      "format": "full"
+    },
+    "bShortFallback": {
+      "code": "8",
+      "format": "short",
+      "requiresReader": "old",
+      "mappingRevision": "r2"
+    }
+  },
+  "initial": {
+    "box": "X",
+    "mounted": "t1",
+    "route": "a"
+  },
+  "events": [
+    [
+      "reassign",
+      "X",
+      "b"
+    ],
+    [
+      "write",
+      "t1",
+      "route"
+    ],
+    [
+      "partial",
+      "t1"
+    ],
+    [
+      "read",
+      "old",
+      "t1"
+    ],
+    [
+      "remove",
+      "t1"
+    ],
+    [
+      "writeAll",
+      "t2"
+    ],
+    [
+      "mount",
+      "t2",
+      "X"
+    ],
+    [
+      "read",
+      "new",
+      "t2"
+    ]
+  ],
+  "activeMappings": [
+    "r1"
+  ]
+}
