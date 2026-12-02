@@ -7,6 +7,7 @@
     "node": "22.x"
   },
   "scripts": {
+    "start": "node cli.mjs",
     "test": "node --test"
   }
 }
